@@ -89,3 +89,18 @@ def move_player(state, now):
         collect_tile(state, now)
     else:
         state["direction"] = pygame.Vector2()
+def move_enemies(state, frightened):
+    """Move inimigos por casas livres, perseguindo ou evitando o jogador."""
+    player = state["player"]
+    for enemy in state["enemies"]:
+        position = enemy["position"]
+        choices = [
+            position + direction
+            for direction in (
+                pygame.Vector2(0, -1),
+                pygame.Vector2(0, 1),
+                pygame.Vector2(-1, 0),
+                pygame.Vector2(1, 0),
+            )
+            if can_move(state["maze"], position + direction)
+        ]
