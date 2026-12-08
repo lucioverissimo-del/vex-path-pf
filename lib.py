@@ -90,3 +90,10 @@ LEVELS = {
         "enemy_interval": 0.15,
     },
 }
+BACKGROUND = (12, 16, 34)
+WALL_COLOR = (45, 80, 190)
+DOT_COLOR = (255, 225, 175)
+PLAYER_COLOR = (40, 220, 205)
+ENEMY_COLORS = ((245, 90, 100), (255, 160, 70), (190, 110, 235))
+POWER_COLOR = (255, 220, 75)
+TEXT_COLOR = (245, 245, 255)
