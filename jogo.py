@@ -74,3 +74,18 @@ def collect_tile(state, now):
     if not any(tile in (".", "o") for row in state["maze"] for tile in row):
         state["finished"] = True
         state["message"] = "Labirinto completo!"
+def move_player(state, now):
+    """Move o jogador uma casa e recolhe o item, se houver."""
+    player = state["player"]
+    requested = state["next_direction"]
+    target = player + requested
+
+    if requested.length_squared() and can_move(state["maze"], target):
+        state["direction"] = requested.copy()
+
+    target = player + state["direction"]
+    if can_move(state["maze"], target):
+        state["player"] = target
+        collect_tile(state, now)
+    else:
+        state["direction"] = pygame.Vector2()
