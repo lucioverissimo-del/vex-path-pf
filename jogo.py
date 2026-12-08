@@ -104,3 +104,11 @@ def move_enemies(state, frightened):
             )
             if can_move(state["maze"], position + direction)
         ]
+        if choices:
+            distances = [(choice - player).length_squared() for choice in choices]
+            best_distance = max(distances) if frightened else min(distances)
+            best_choices = [
+                choice for choice, distance in zip(choices, distances)
+                if distance == best_distance
+            ]
+            enemy["position"] = random.choice(best_choices)
