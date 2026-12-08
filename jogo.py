@@ -142,3 +142,55 @@ def run_game():
     pygame.display.set_caption("Labirinto - jogo de perseguicao")
     clock = pygame.time.Clock()
     running = True
+    while running:
+        elapsed = clock.tick(60) / 1000.0
+        now = pygame.time.get_ticks() / 1000.0
+
+        for event in pygame.event.get():
+            if event.type == pygame.QUIT:
+                running = False
+            elif event.type == pygame.KEYDOWN:
+                if event.key == pygame.K_ESCAPE:
+                    running = False
+                elif event.key in LEVEL_KEYS:
+                    state = create_game_state(LEVEL_KEYS[event.key])
+                    screen = create_screen(state["level"])
+                elif state["finished"] and event.key == pygame.K_r:
+                    state = create_game_state(state["level"])
+                elif event.key in DIRECTIONS and not state["finished"]:
+                    state["next_direction"] = DIRECTIONS[event.key].copy()
+
+        frightened = now < state["powered_until"]
+
+        if running and not state["finished"]:
+            state["player_timer"] += elapsed
+            state["enemy_timer"] += elapsed
+
+            while state["player_timer"] >= MOVE_INTERVAL:
+                state["player_timer"] -= MOVE_INTERVAL
+                move_player(state, now)
+                if state["finished"]:
+                    break
+
+            if state["enemy_timer"] >= state["enemy_interval"] and not state["finished"]:
+                state["enemy_timer"] = 0.0
+                move_enemies(state, frightened)
+                resolve_collisions(state, frightened)
+
+        draw_game(
+            screen,
+            state["maze"],
+            state["player"],
+            state["enemies"],
+            state["score"],
+            state["lives"],
+            frightened,
+            LEVELS[state["level"]]["name"],
+            state["message"],
+        )
+
+    pygame.quit()
+
+
+if _name_ == "_main_":
+    run_game()
