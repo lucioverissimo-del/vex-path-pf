@@ -118,7 +118,7 @@ def draw_game(screen, maze, player, enemies, score, lives, frightened,
               level_name, message=""):
     """Desenha o labirinto e os personagens na janela do pygame."""
     screen.fill(BACKGROUND)
-    screen_width, screen_height = screen.get_size()
+    screen_width, screen_height = screen.get
     for y, row in enumerate(maze):
         for x, tile in enumerate(row):
             center = (
