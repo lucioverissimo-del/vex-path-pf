@@ -159,4 +159,11 @@ def draw_game(screen, maze, player, enemies, score, lives, frightened,
         pygame.draw.circle(screen, color, center, TILE_SIZE // 2 - 4)
         pygame.draw.circle(screen, TEXT_COLOR, (center[0] - 4, center[1] - 2), 3)
         pygame.draw.circle(screen, TEXT_COLOR, (center[0] + 4, center[1] - 2), 3)
-        
+        font = pygame.font.Font(None, 28)
+    hud_y = len(maze) * TILE_SIZE + 12
+    score_text = font.render("Pontos: {}".format(score), True, TEXT_COLOR)
+    lives_text = font.render("Vidas: {}".format(lives), True, TEXT_COLOR)
+    level_text = font.render("Nivel: {}".format(level_name), True, TEXT_COLOR)
+    keys_text = pygame.font.Font(None, 22).render(
+        "1 - Facil   2 - Medio   3 - Dificil", True, DOT_COLOR
+    )
