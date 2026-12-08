@@ -108,3 +108,9 @@ def get_screen_size(layout):
     height = len(layout) * TILE_SIZE + HUD_HEIGHT
     return width, height
 
+def can_move(maze, position):
+    """Retorna True quando a posicao esta dentro do labirinto e nao e parede."""
+    x = int(position.x)
+    y = int(position.y)
+    return 0 <= y < len(maze) and 0 <= x < len(maze[0]) and maze[y][x] != "#"
+
