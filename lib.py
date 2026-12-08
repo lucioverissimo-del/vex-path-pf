@@ -167,3 +167,7 @@ def draw_game(screen, maze, player, enemies, score, lives, frightened,
     keys_text = pygame.font.Font(None, 22).render(
         "1 - Facil   2 - Medio   3 - Dificil", True, DOT_COLOR
     )
+    screen.blit(score_text, (12, hud_y))
+    screen.blit(lives_text, (screen_width - lives_text.get_width() - 12, hud_y))
+    screen.blit(level_text, level_text.get_rect(midtop=(screen_width // 2, hud_y)))
+    screen.blit(keys_text, keys_text.get_rect(midtop=(screen_width // 2, hud_y + 26)))
