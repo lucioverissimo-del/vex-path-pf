@@ -149,3 +149,14 @@ def draw_game(screen, maze, player, enemies, score, lives, frightened,
         (player_center[0] + 5, player_center[1] - 6),
         3,
     )
+    for enemy in enemies:
+        position = enemy["position"]
+        center = (
+            int(position.x * TILE_SIZE + TILE_SIZE / 2),
+            int(position.y * TILE_SIZE + TILE_SIZE / 2),
+        )
+        color = (75, 120, 255) if frightened else enemy["color"]
+        pygame.draw.circle(screen, color, center, TILE_SIZE // 2 - 4)
+        pygame.draw.circle(screen, TEXT_COLOR, (center[0] - 4, center[1] - 2), 3)
+        pygame.draw.circle(screen, TEXT_COLOR, (center[0] + 4, center[1] - 2), 3)
+        
