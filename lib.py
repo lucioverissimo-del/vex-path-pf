@@ -132,3 +132,20 @@ def draw_game(screen, maze, player, enemies, score, lives, frightened,
                     TILE_SIZE,
                     TILE_SIZE,
                 )
+                pygame.draw.rect(screen, WALL_COLOR, rect, border_radius=6)
+            elif tile == ".":
+                pygame.draw.circle(screen, DOT_COLOR, center, 3)
+            elif tile == "o":
+                pygame.draw.circle(screen, POWER_COLOR, center, 8)
+
+    player_center = (
+        int(player.x * TILE_SIZE + TILE_SIZE / 2),
+        int(player.y * TILE_SIZE + TILE_SIZE / 2),
+    )
+    pygame.draw.circle(screen, PLAYER_COLOR, player_center, TILE_SIZE // 2 - 4)
+    pygame.draw.circle(
+        screen,
+        BACKGROUND,
+        (player_center[0] + 5, player_center[1] - 6),
+        3,
+    )
