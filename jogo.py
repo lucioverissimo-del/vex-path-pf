@@ -57,3 +57,20 @@ def create_game_state(level_key="facil"):
         "finished": False,
         "message": "",
     }
+def collect_tile(state, now):
+    """Atualiza a pontuacao e ativa o bonus encontrado na casa atual."""
+    x = int(state["player"].x)
+    y = int(state["player"].y)
+    tile = state["maze"][y][x]
+
+    if tile == ".":
+        state["score"] += 10
+        state["maze"][y][x] = " "
+    elif tile == "o":
+        state["score"] += 50
+        state["maze"][y][x] = " "
+        state["powered_until"] = now + POWER_DURATION
+
+    if not any(tile in (".", "o") for row in state["maze"] for tile in row):
+        state["finished"] = True
+        state["message"] = "Labirinto completo!"
