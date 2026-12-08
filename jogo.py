@@ -40,3 +40,20 @@ def create_game_state(level_key="facil"):
         {"position": position.copy(), "color": ENEMY_COLORS[index]}
         for index, position in enumerate(enemy_starts)
     ]
+     return {
+        "level": level_key,
+        "maze": maze,
+        "player": PLAYER_START.copy(),
+        "direction": pygame.Vector2(),
+        "next_direction": pygame.Vector2(),
+        "enemies": enemies,
+        "enemy_starts": enemy_starts,
+        "enemy_interval": level["enemy_interval"],
+        "score": 0,
+        "lives": 3,
+        "powered_until": 0.0,
+        "player_timer": 0.0,
+        "enemy_timer": 0.0,
+        "finished": False,
+        "message": "",
+    }
