@@ -97,3 +97,7 @@ PLAYER_COLOR = (40, 220, 205)
 ENEMY_COLORS = ((245, 90, 100), (255, 160, 70), (190, 110, 235))
 POWER_COLOR = (255, 220, 75)
 TEXT_COLOR = (245, 245, 255)
+
+def create_maze(layout):
+    """Cria uma matriz mutavel a partir do desenho do labirinto."""
+    return [list(row) for row in layout]
