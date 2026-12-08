@@ -1,0 +1,21 @@
+# Diário de utilização da Inteligência Artificial
+
+**Projeto:** Jogo inspirado no Pac-Man.
+
+**1. Planejamento do projeto**:
+Utilizei a IA para auxiliar na organização das ideias iniciais e na divisão do projeto em três arquivos: `main.py`, `jogo.py` e `lib.py`.
+
+**2. Desenvolvimento do jogo**:
+A IA auxiliou com sugestões de implementação de algumas funcionalidades do Pygame, como a criação da janela, a movimentação dos personagens, a representação do labirinto e a identificação de eventos do teclado.
+
+**3. Implementação dos níveis**:
+Solicitei ajuda para compreender como organizar três níveis de dificuldade, utilizando mapas diferentes e velocidades distintas para os inimigos.
+
+**4. Correção de erros**:
+Utilizei a IA para compreender mensagens de erro, solucionar problemas durante a execução e entender melhor alguns trechos do código.
+
+**5. Aprendizado**:
+Durante o desenvolvimento, percebi que já possuía conhecimentos de lógica e programação em Python, mas precisava aprender a utilizar melhor a biblioteca Pygame. A IA funcionou como uma ferramenta de consulta e apoio, ajudando a compreender conceitos e possibilidades de implementação.
+
+**6. Reflexão final**:
+A utilização da IA facilitou algumas etapas do desenvolvimento, mas também mostrou a importância de compreender o código utilizado. Aprendi que não basta fazer o programa funcionar: é necessário saber explicar sua lógica e entender as ferramentas utilizadas.
