@@ -67,3 +67,26 @@ HARD_LAYOUT = (
     "#..........#..........#",
     "#######################",
 )
+
+# Configuracao de cada nivel. Quanto menor o "enemy_interval",
+# mais rapidos sao os inimigos.
+LEVELS = {
+    "facil": {
+        "name": "Facil",
+        "layout": EASY_LAYOUT,
+        "enemy_starts": ((13, 13), (13, 1), (1, 13)),
+        "enemy_interval": 0.24,
+    },
+    "medio": {
+        "name": "Medio",
+        "layout": MEDIUM_LAYOUT,
+        "enemy_starts": ((17, 17), (17, 1), (1, 17)),
+        "enemy_interval": 0.19,
+    },
+    "dificil": {
+        "name": "Dificil",
+        "layout": HARD_LAYOUT,
+        "enemy_starts": ((21, 17), (21, 1), (1, 17)),
+        "enemy_interval": 0.15,
+    },
+}
