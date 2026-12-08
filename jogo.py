@@ -1,4 +1,3 @@
-Autor: Anna
 """Regras, controles e laco principal do jogo."""
 
 import random
