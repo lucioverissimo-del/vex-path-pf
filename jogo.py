@@ -131,3 +131,6 @@ def resolve_collisions(state, frightened):
                     for other, start in zip(state["enemies"], state["enemy_starts"]):
                         other["position"] = start.copy()
                 return
+def create_screen(level_key):
+    """Cria a janela no tamanho do labirinto do nivel escolhido."""
+    return pygame.display.set_mode(get_screen_size(LEVELS[level_key]["layout"]))
