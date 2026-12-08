@@ -31,3 +31,12 @@ DIRECTIONS = {
     pygame.K_RIGHT: pygame.Vector2(1, 0),
     pygame.K_d: pygame.Vector2(1, 0),
 }
+def create_game_state(level_key="facil"):
+    """Prepara a matriz, as posicoes e as variaveis de uma nova partida."""
+    level = LEVELS[level_key]
+    maze = create_maze(level["layout"])
+    enemy_starts = [pygame.Vector2(start) for start in level["enemy_starts"]]
+    enemies = [
+        {"position": position.copy(), "color": ENEMY_COLORS[index]}
+        for index, position in enumerate(enemy_starts)
+    ]
