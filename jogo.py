@@ -192,5 +192,5 @@ def run_game():
     pygame.quit()
 
 
-if _name_ == "_main_":
+if __name__ == "__main__":
     run_game()
