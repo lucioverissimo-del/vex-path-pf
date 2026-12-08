@@ -112,3 +112,22 @@ def move_enemies(state, frightened):
                 if distance == best_distance
             ]
             enemy["position"] = random.choice(best_choices)
+def resolve_collisions(state, frightened):
+    """Aplica o efeito do encontro entre jogador e inimigos."""
+    for index, enemy in enumerate(state["enemies"]):
+        if enemy["position"] == state["player"]:
+            if frightened:
+                state["score"] += 200
+                enemy["position"] = state["enemy_starts"][index].copy()
+            else:
+                state["lives"] -= 1
+                if state["lives"] <= 0:
+                    state["finished"] = True
+                    state["message"] = "Fim de jogo!"
+                else:
+                    state["player"] = PLAYER_START.copy()
+                    state["direction"] = pygame.Vector2()
+                    state["next_direction"] = pygame.Vector2()
+                    for other, start in zip(state["enemies"], state["enemy_starts"]):
+                        other["position"] = start.copy()
+                return
