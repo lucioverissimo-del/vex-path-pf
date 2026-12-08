@@ -40,7 +40,7 @@ def create_game_state(level_key="facil"):
         {"position": position.copy(), "color": ENEMY_COLORS[index]}
         for index, position in enumerate(enemy_starts)
     ]
-     return {
+    return {
         "level": level_key,
         "maze": maze,
         "player": PLAYER_START.copy(),
