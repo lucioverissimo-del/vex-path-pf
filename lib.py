@@ -1,3 +1,4 @@
+#Autor: Anna
 """Constantes e funcoes reutilizaveis do jogo."""
 
 import pygame
@@ -90,6 +91,7 @@ LEVELS = {
         "enemy_interval": 0.15,
     },
 }
+
 BACKGROUND = (12, 16, 34)
 WALL_COLOR = (45, 80, 190)
 DOT_COLOR = (255, 225, 175)
@@ -98,9 +100,11 @@ ENEMY_COLORS = ((245, 90, 100), (255, 160, 70), (190, 110, 235))
 POWER_COLOR = (255, 220, 75)
 TEXT_COLOR = (245, 245, 255)
 
+
 def create_maze(layout):
     """Cria uma matriz mutavel a partir do desenho do labirinto."""
     return [list(row) for row in layout]
+
 
 def get_screen_size(layout):
     """Calcula o tamanho da janela de acordo com o labirinto."""
@@ -108,17 +112,20 @@ def get_screen_size(layout):
     height = len(layout) * TILE_SIZE + HUD_HEIGHT
     return width, height
 
+
 def can_move(maze, position):
     """Retorna True quando a posicao esta dentro do labirinto e nao e parede."""
     x = int(position.x)
     y = int(position.y)
     return 0 <= y < len(maze) and 0 <= x < len(maze[0]) and maze[y][x] != "#"
 
+
 def draw_game(screen, maze, player, enemies, score, lives, frightened,
               level_name, message=""):
     """Desenha o labirinto e os personagens na janela do pygame."""
     screen.fill(BACKGROUND)
-    screen_width, screen_height = screen.get_sise()
+    screen_width, screen_height = screen.get_size()
+
     for y, row in enumerate(maze):
         for x, tile in enumerate(row):
             center = (
@@ -149,6 +156,7 @@ def draw_game(screen, maze, player, enemies, score, lives, frightened,
         (player_center[0] + 5, player_center[1] - 6),
         3,
     )
+
     for enemy in enemies:
         position = enemy["position"]
         center = (
@@ -159,7 +167,8 @@ def draw_game(screen, maze, player, enemies, score, lives, frightened,
         pygame.draw.circle(screen, color, center, TILE_SIZE // 2 - 4)
         pygame.draw.circle(screen, TEXT_COLOR, (center[0] - 4, center[1] - 2), 3)
         pygame.draw.circle(screen, TEXT_COLOR, (center[0] + 4, center[1] - 2), 3)
-        font = pygame.font.Font(None, 28)
+
+    font = pygame.font.Font(None, 28)
     hud_y = len(maze) * TILE_SIZE + 12
     score_text = font.render("Pontos: {}".format(score), True, TEXT_COLOR)
     lives_text = font.render("Vidas: {}".format(lives), True, TEXT_COLOR)
@@ -171,6 +180,7 @@ def draw_game(screen, maze, player, enemies, score, lives, frightened,
     screen.blit(lives_text, (screen_width - lives_text.get_width() - 12, hud_y))
     screen.blit(level_text, level_text.get_rect(midtop=(screen_width // 2, hud_y)))
     screen.blit(keys_text, keys_text.get_rect(midtop=(screen_width // 2, hud_y + 26)))
+
     if message:
         overlay = pygame.Surface((screen_width, screen_height), pygame.SRCALPHA)
         overlay.fill((0, 0, 0, 170))
