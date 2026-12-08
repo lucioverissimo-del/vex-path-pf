@@ -171,3 +171,20 @@ def draw_game(screen, maze, player, enemies, score, lives, frightened,
     screen.blit(lives_text, (screen_width - lives_text.get_width() - 12, hud_y))
     screen.blit(level_text, level_text.get_rect(midtop=(screen_width // 2, hud_y)))
     screen.blit(keys_text, keys_text.get_rect(midtop=(screen_width // 2, hud_y + 26)))
+    if message:
+        overlay = pygame.Surface((screen_width, screen_height), pygame.SRCALPHA)
+        overlay.fill((0, 0, 0, 170))
+        screen.blit(overlay, (0, 0))
+        large_font = pygame.font.Font(None, 48)
+        message_text = large_font.render(message, True, TEXT_COLOR)
+        hint_text = font.render("Pressione R para jogar novamente", True, TEXT_COLOR)
+        screen.blit(
+            message_text,
+            message_text.get_rect(center=(screen_width // 2, screen_height // 2 - 20)),
+        )
+        screen.blit(
+            hint_text,
+            hint_text.get_rect(center=(screen_width // 2, screen_height // 2 + 25)),
+        )
+
+    pygame.display.flip()
