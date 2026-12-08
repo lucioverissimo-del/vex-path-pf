@@ -114,3 +114,8 @@ def can_move(maze, position):
     y = int(position.y)
     return 0 <= y < len(maze) and 0 <= x < len(maze[0]) and maze[y][x] != "#"
 
+def draw_game(screen, maze, player, enemies, score, lives, frightened,
+              level_name, message=""):
+    """Desenha o labirinto e os personagens na janela do pygame."""
+    screen.fill(BACKGROUND)
+    screen_width, screen_height = screen.get
