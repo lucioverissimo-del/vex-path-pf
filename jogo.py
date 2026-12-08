@@ -134,3 +134,11 @@ def resolve_collisions(state, frightened):
 def create_screen(level_key):
     """Cria a janela no tamanho do labirinto do nivel escolhido."""
     return pygame.display.set_mode(get_screen_size(LEVELS[level_key]["layout"]))
+def run_game():
+    """Inicializa o pygame e executa o laco principal ate fechar a janela."""
+    pygame.init()
+    state = create_game_state()
+    screen = create_screen(state["level"])
+    pygame.display.set_caption("Labirinto - jogo de perseguicao")
+    clock = pygame.time.Clock()
+    running = True
