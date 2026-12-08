@@ -101,3 +101,10 @@ TEXT_COLOR = (245, 245, 255)
 def create_maze(layout):
     """Cria uma matriz mutavel a partir do desenho do labirinto."""
     return [list(row) for row in layout]
+
+def get_screen_size(layout):
+    """Calcula o tamanho da janela de acordo com o labirinto."""
+    width = len(layout[0]) * TILE_SIZE
+    height = len(layout) * TILE_SIZE + HUD_HEIGHT
+    return width, height
+
