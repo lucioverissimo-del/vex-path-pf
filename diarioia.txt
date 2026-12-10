@@ -1,4 +1,4 @@
-# Diário de IA — Projeto Pac-Man
+# Diário de IA — Projeto Vex Path
 
 **Objetivo:** Registrar como a Inteligência Artificial auxiliou durante o desenvolvimento e a compreensão do projeto.
 
