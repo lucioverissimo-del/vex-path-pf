@@ -1,21 +1,55 @@
-# Diário de utilização da Inteligência Artificial
+# Diário de IA — Projeto Pac-Man
 
-**Projeto:** Jogo inspirado no Pac-Man.
+**Objetivo:** Registrar como a Inteligência Artificial auxiliou durante o desenvolvimento e a compreensão do projeto.
 
-**1. Planejamento do projeto**:
-Utilizei a IA para auxiliar na organização das ideias iniciais e na divisão do projeto em três arquivos: `main.py`, `jogo.py` e `lib.py`.
+### 1. Como iniciar o jogo pelo terminal?
 
-**2. Desenvolvimento do jogo**:
-A IA auxiliou com sugestões de implementação de algumas funcionalidades do Pygame, como a criação da janela, a movimentação dos personagens, a representação do labirinto e a identificação de eventos do teclado.
+**Pergunta:** Como faço para executar meu jogo no terminal do VS Code?
 
-**3. Implementação dos níveis**:
-Solicitei ajuda para compreender como organizar três níveis de dificuldade, utilizando mapas diferentes e velocidades distintas para os inimigos.
+**Resposta da IA:** Para iniciar o jogo, basta abrir o terminal na pasta do projeto e digitar `python main.py`. Caso o comando não funcione, também é possível tentar `py main.py`.
 
-**4. Correção de erros**:
-Utilizei a IA para compreender mensagens de erro, solucionar problemas durante a execução e entender melhor alguns trechos do código.
+### 2. Qual é a função de cada arquivo do projeto?
 
-**5. Aprendizado**:
-Durante o desenvolvimento, percebi que já possuía conhecimentos de lógica e programação em Python, mas precisava aprender a utilizar melhor a biblioteca Pygame. A IA funcionou como uma ferramenta de consulta e apoio, ajudando a compreender conceitos e possibilidades de implementação.
+**Pergunta:** Por que o projeto está dividido em três arquivos: main.py, jogo.py e lib.py?
 
-**6. Reflexão final**:
-A utilização da IA facilitou algumas etapas do desenvolvimento, mas também mostrou a importância de compreender o código utilizado. Aprendi que não basta fazer o programa funcionar: é necessário saber explicar sua lógica e entender as ferramentas utilizadas.
+**Resposta da IA:** A divisão serve para organizar melhor o código. O `main.py` inicia o programa, o `jogo.py` controla o funcionamento da partida e o `lib.py` reúne constantes, mapas e funções auxiliares utilizadas no jogo.
+
+### 3. Como foram criados os três níveis?
+
+**Pergunta:** Como posso organizar as dificuldades fácil, média e difícil?
+
+**Resposta da IA:** É possível utilizar uma estrutura chamada dicionário para armazenar as configurações de cada nível, incluindo seu labirinto, posição inicial dos inimigos e intervalo de movimentação.
+
+### 4. Como funciona a movimentação dos personagens?
+
+**Pergunta:** Como o Pygame permite movimentar o personagem e os inimigos?
+
+**Resposta da IA:** O Pygame permite identificar eventos do teclado e atualizar as posições dos personagens. No projeto, as teclas direcionais e as teclas WASD são utilizadas para movimentar o jogador. Os inimigos possuem uma lógica própria para escolher seus movimentos.
+
+### 5. Como os inimigos perseguem o jogador?
+
+**Pergunta:** Como os inimigos conseguem se aproximar do personagem?
+
+**Resposta da IA:** O programa verifica as posições disponíveis ao redor dos inimigos e calcula suas distâncias em relação ao jogador. Normalmente, eles escolhem uma posição mais próxima. Quando o poder especial está ativo, procuram uma posição mais distante.
+
+### 6. Para que servem as funções do Pygame?
+
+**Pergunta:** O que significam comandos como `pygame.display.set_mode()`, `pygame.draw.rect()` e `pygame.event.get()`?
+
+**Resposta da IA:** Cada função possui uma finalidade. `set_mode()` cria a janela do jogo, `draw.rect()` desenha retângulos na tela e `event.get()` permite verificar eventos, como teclas pressionadas e o fechamento da janela.
+
+### 7. Como a IA contribuiu para o aprendizado?
+
+**Pergunta:** De que maneira a Inteligência Artificial ajudou durante o desenvolvimento?
+
+**Resposta da IA:** A IA auxiliou na consulta de conceitos, compreensão de funções, organização do código e identificação de possíveis erros. Também ajudou a esclarecer dúvidas sobre a biblioteca Pygame e a relação entre seus comandos e a lógica de programação em Python.
+
+### 8. Qual foi o principal aprendizado?
+
+**Pergunta:** O que é importante aprender ao desenvolver um jogo utilizando uma biblioteca?
+
+**Resposta da IA:** É importante compreender não apenas a lógica do programa, mas também as ferramentas utilizadas. Saber explicar a finalidade de cada função ajuda a desenvolver autonomia e facilita a identificação de erros.
+
+### Considerações finais
+
+A utilização da Inteligência Artificial serviu como apoio durante diferentes etapas do projeto. Ao longo do desenvolvimento, percebi que já possuía conhecimentos de Python, mas precisava aprofundar meu entendimento sobre a biblioteca Pygame. As explicações e consultas contribuíram para ampliar minha compreensão sobre o funcionamento do jogo.
